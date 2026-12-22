@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رياضياتي الذكي | معاينة الواجهات</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fc;color:#25324b;font:16px "Segoe UI",Tahoma,Arial,sans-serif}header{background:linear-gradient(120deg,#5146aa,#087f8c);color:white;padding:28px max(5%,24px)}h1,h2,h3,p{margin:0 0 12px}main{max-width:1050px;margin:24px auto;padding:0 18px}nav,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button,select,input{font:inherit;border-radius:10px;padding:11px 15px}button{cursor:pointer;border:0;background:#6254c7;color:white;font-weight:600}nav button{background:white;color:#493a9d;border:1px solid #d5d1ee}nav button.active{background:#6254c7;color:white}section{background:white;border:1px solid #dce2ef;border-radius:20px;padding:24px;margin-top:18px;box-shadow:0 5px 20px #3944770c}label{display:block;margin:14px 0 6px}input,select{border:1px solid #c7d0e1;background:white;color:#25324b}input{width:100%}.form{max-width:450px}.muted{color:#59677e;line-height:1.8}.tag{display:inline-block;background:#e5e1ff;color:#493a9d;border-radius:20px;padding:5px 12px;font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}.tile{padding:16px;border-radius:14px;background:#f0effc}.tile b{display:block;font-size:22px;color:#5146aa}table{width:100%;border-collapse:collapse;margin-top:12px}td,th{text-align:right;padding:12px 6px;border-bottom:1px solid #dce2ef}small{opacity:.9} [hidden]{display:none!important}
+</style>
+<header><span class="tag">معاينة تجريبية</span><h1>∑ رياضياتي الذكي</h1><p>مساحة تعلم الرياضيات</p></header>
+<main>
+<nav id="tabs">
+<button data-tab="login" class="active">الدخول والتسجيل</button>
+<button data-tab="owner">لوحة المالك</button>
+<button data-tab="dev">لوحة المطور</button>
+<button data-tab="teacher">لوحة المدرس</button>
+</nav>
+<section id="login">
+<div class="row"><button id="existing">تسجيل الدخول</button><button id="new">حساب جديد</button></div>
+<div class="form">
+<h2 style="margin-top:20px" id="formTitle">تسجيل الدخول</h2>
+<p class="muted">واجهة عرض فقط. لا تدخل بياناتك الحقيقية.</p>
+<div id="nameField" hidden><label>الاسم</label><input disabled placeholder="اسم الطالب أو المدرس"></div>
+<label>البريد الإلكتروني</label><input disabled placeholder="student@example.com" dir="ltr">
+<label>كلمة المرور</label><input disabled type="password" placeholder="••••••••">
+<button id="preview" style="margin-top:18px">عرض رسالة المعاينة</button>
+<p id="notice" class="muted" hidden>هذه معاينة للشكل فقط، ولا تنشئ حسابًا أو تسجل الدخول.</p>
+</div>
+</section>
+<section id="owner" hidden>
+<span class="tag">إدارة المنصة</span><h2>لوحة المالك</h2>
+<p class="muted">جرّب تغيير الدور للحسابات الوهمية في الجدول.</p>
+<div class="grid"><div class="tile">الحسابات التجريبية<b>3</b></div><div class="tile">الصفوف<b>2</b></div></div>
+<table><thead><tr><th>البريد التجريبي</th><th>الدور</th></tr></thead><tbody id="users"></tbody></table>
+<label for="invite">بريد إضافي للمعاينة</label><div class="row"><input id="invite" type="email" placeholder="teacher@example.com" style="width:auto"><button id="add">إضافة للجدول</button></div>
+<p id="msg" class="muted"></p>
+</section>
+<section id="dev" hidden><span class="tag">التطوير</span><h2>لوحة المطور</h2><p class="muted">تصور لشاشة متابعة محتوى المنصة.</p><div class="grid"><div class="tile">الدروس<b>إدارة المحتوى</b></div><div class="tile">التجارب<b>متابعة الواجهة</b></div></div></section>
+<section id="teacher" hidden>
+<span class="tag">الفصول الدراسية</span><h2>لوحة المدرس</h2>
+<p class="muted">اختر الصف لتجربة عرض الفصل.</p>
+<label for="grade">الصف الدراسي</label><select id="grade"></select>
+<div class="tile" style="margin-top:16px">الفصل المختار<b id="selected"></b></div>
+</section>
+<p class="muted" style="margin-top:18px">جميع البيانات المعروضة تجريبية وتختفي عند إعادة تحميل الصفحة.</p>
+</main>
+<script>
+const ids=['login','owner','dev','teacher'];
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ids.forEach(id=>document.getElementById(id).hidden=id!==b.dataset.tab);document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b))});
+function formMode(isNew){document.getElementById('nameField').hidden=!isNew;document.getElementById('formTitle').textContent=isNew?'إنشاء حساب جديد':'تسجيل الدخول';document.getElementById('notice').hidden=true}
+document.getElementById('existing').onclick=()=>formMode(false);
+document.getElementById('new').onclick=()=>formMode(true);
+document.getElementById('preview').onclick=()=>document.getElementById('notice').hidden=false;
+const users=[['teacher@example.com','مدرس'],['student@example.com','طالب'],['developer@example.com','مطور']];
+function render(){const body=document.getElementById('users');body.replaceChildren();users.forEach(u=>{const tr=document.createElement('tr'),td=document.createElement('td'),role=document.createElement('td'),sel=document.createElement('select');td.textContent=u[0];td.dir='ltr';['طالب','مدرس','مطور'].forEach(r=>sel.add(new Option(r,r)));sel.value=u[1];sel.onchange=()=>u[1]=sel.value;role.append(sel);tr.append(td,role);body.append(tr)})}
+render();
+document.getElementById('add').onclick=()=>{const i=document.getElementById('invite'),m=document.getElementById('msg');if(!i.value||!i.checkValidity()){m.textContent='أدخل بريدًا تجريبيًا صحيحًا.';return}if(users.some(u=>u[0]===i.value)){m.textContent='البريد موجود في الجدول.';return}users.push([i.value,'طالب']);i.value='';m.textContent='أضيف للمعاينة فقط.';render()};
+const grade=document.getElementById('grade');['أول ابتدائي','ثاني ابتدائي','ثالث ابتدائي','رابع ابتدائي','خامس ابتدائي','سادس ابتدائي','أول متوسط','ثاني متوسط','ثالث متوسط','أول ثانوي','ثاني ثانوي','ثالث ثانوي'].forEach(g=>grade.add(new Option(g,g)));function updateGrade(){document.getElementById('selected').textContent=grade.value}grade.onchange=updateGrade;updateGrade();
+</script>
+</html>

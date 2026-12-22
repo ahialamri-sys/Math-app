@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://yttwzoekotimmwpvltmr.supabase.co wss://yttwzoekotimmwpvltmr.supabase.co; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; script-src 'self' 'unsafe-inline';">
+  <title>رياضياتي الذكي</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="authPanel" class="auth-panel" style="display:none"></div>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">∑</div>
+        <div><b>رياضياتي الذكي</b><small>منصة تعلم الرياضيات</small></div>
+      </div>
+      <div class="nav-label">القائمة الرئيسية</div>
+      <nav id="nav">
+        <button class="active" data-page="home">⌂ <span>الرئيسية</span></button>
+        <button data-page="lessons">▤ <span>الدروس التفاعلية</span></button>
+        <button data-page="practice">⚡ <span>التدريب السريع</span></button>
+        <button data-page="graph">⌁ <span>راسم الدوال</span></button>
+        <button data-page="progress">▥ <span>تقدمي الدراسي</span></button>
+        <button data-page="profile">◎ <span>ملفي الشخصي</span></button>
+      <button type="button" id="openPreview">◈ <span>معاينة لوحات الحسابات</span></button></nav>
+      <div class="side-bottom">
+        <div class="offline"><i></i> الدروس المحلية تعمل دون إنترنت</div>
+        <small>الإصدار 1.0.0 • نسخة تجريبية</small>
+      </div>
+    </aside>
+    <main class="main">
+      <header>
+        <div><small class="muted">مساحة التعلم</small><h1 id="pageTitle">الرئيسية</h1></div>
+        <div class="user-chip">
+          <div class="avatar">ط</div>
+          <div><b id="topName">طالب تجريبي</b><small>حساب على هذا الجهاز</small></div>
+        </div>
+      </header>
+      <section id="view"></section>
+      <footer>رياضياتي الذكي <span>•</span> نسخة ويندوز التجريبية — بعض الميزات تحتاج اتصالًا بالإنترنت</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="renderer.js"></script>
+  <script src="grade-patch.js"></script>
+  <script src="curriculum-data.js"></script>
+  <script src="curriculum-patch.js"></script>
+  <script src="curriculum-library.js"></script>
+<dialog id="accountPreview" style="width: min(1050px,95vw);height:90vh;border:1px solid #dce2ef;border-radius:18px;padding:12px"><form method="dialog"><button class="btn secondary">إغلاق المعاينة</button></form><iframe title="معاينة الحسابات" src="riyadhiyati-preview.html" style="width:100%;height:92%;border:0;margin-top:8px"></iframe></dialog><script>document.getElementById('openPreview').onclick=()=>document.getElementById('accountPreview').showModal()</script></body>
+</html>

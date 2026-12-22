@@ -1,0 +1,54 @@
+{
+  "name": "riyadhiyati-smart",
+  "version": "1.1.0",
+  "description": "رياضياتي الذكي - تطبيق تعليمي لويندوز",
+  "main": "main.js",
+  "author": "ALBARAA",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.7.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "sa.math.riyadhiyati",
+    "productName": "رياضياتي الذكي",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "renderer.js",
+      "styles.css",
+      "package.json",
+      "supabase-config.json",
+      "README.md",
+      "grade-patch.js",
+      "curriculum-data.js",
+      "curriculum-patch.js",
+      "riyadhiyati-preview.html",
+      "curriculum-library.js"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": ""
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0"
+  },
+  "allowScripts": {
+    "electron@35.7.5": true
+  }
+}
